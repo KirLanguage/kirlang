@@ -12,6 +12,11 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 html,
@@ -21,6 +26,7 @@ body {
   background-color: var(--bg);
   color: var(--text);
   scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
 }
 
 @media (max-width: 768px) {
@@ -57,10 +63,6 @@ body {
   border: none;
   color: var(--text);
   cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
 }
 
 .menu-btn:focus,
@@ -72,17 +74,11 @@ body {
 
 .menu-btn .material-icons,
 .close-btn .material-icons {
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
   pointer-events: none;
 }
 
 .logo-img,
 .logo-text {
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
   pointer-events: none;
 }
 
@@ -203,7 +199,6 @@ body {
     font-weight: 700;
     letter-spacing: -0.02em;
     border-radius: 6px;
-    -webkit-tap-highlight-color: transparent;
   }
 
   .drawer-link:active {
@@ -244,6 +239,7 @@ body {
     display: flex;
     flex-direction: row;
     align-items: center;
+    gap: 4px;
     padding: 0;
     margin: 0;
   }
@@ -264,6 +260,18 @@ body {
   }
 }
 
+.drawer-link--disabled {
+  color: var(--muted);
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.drawer-link--disabled:hover,
+.drawer-link--disabled:active {
+  background: transparent;
+}
+
 .center-hero {
   padding: 84px 20px 40px;
   display: flex;
@@ -278,6 +286,27 @@ body {
   align-items: center;
   gap: 16px;
   max-width: 780px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  animation: kir-fade-in 0.6s ease-out both;
+}
+
+.status-check {
+  font-size: 16px;
+  color: #16a34a;
 }
 
 .hero-brand-title {
@@ -423,6 +452,26 @@ body {
   line-height: 1.75;
 }
 
+.site-footer {
+  width: 100%;
+  padding: 24px 20px;
+  background-color: var(--bg);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.footer-container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.site-footer p {
+  color: var(--muted);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 @media (max-width: 900px) {
   .features-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -482,7 +531,7 @@ body {
   }
 
   .top-bar .logo-img {
-    display: none;
+    display: block;
   }
 
   .drawer-header {
@@ -490,8 +539,93 @@ body {
   }
 }
 
-@media (max-width: 768px) {
-  .top-bar .logo-img {
-    display: block;
+.example {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 100px 24px 60px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.example h2 {
+  margin-bottom: 12px;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.example p {
+  margin-bottom: 24px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.example pre {
+  padding: 20px;
+  overflow-x: auto;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-align: left;
+  white-space: pre;
+  tab-size: 4;
+}
+
+.example pre code {
+  display: block;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: inherit;
+  color: var(--text);
+}
+
+.example pre {
+  display: block;
+  white-space: pre;
+  overflow-x: auto;
+  text-align: left;
+  tab-size: 4;
+}
+
+.example pre code {
+  display: block;
+  white-space: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  user-select: text;
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+}
+
+.example {
+  animation: example-appear 0.7s ease-out both;
+}
+
+@keyframes example-appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
   }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.example h2 {
+  animation: example-appear 0.6s ease-out both;
+}
+
+.example p {
+  animation: example-appear 0.6s ease-out 0.15s both;
+}
+
+.example pre {
+  animation: example-appear 0.6s ease-out 0.3s both;
 }

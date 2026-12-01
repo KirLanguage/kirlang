@@ -31,11 +31,17 @@
 
       <nav class="drawer-nav">
         <a href="./" class="drawer-link">Home</a>
+        <a href="./examples" class="drawer-link">Examples</a>
       </nav>
     </aside>
 
     <main class="center-hero">
       <div class="hero-stack">
+        <div class="status-badge" role="status" aria-label="Project status: in development">
+          <span class="material-icons status-check" aria-hidden="true">check_circle</span>
+          <span>In development</span>
+        </div>
+
         <h1 class="hero-brand-title">Kir Programming Language</h1>
 
         <p class="hero-subtitle">
@@ -139,6 +145,18 @@
       </div>
     </section>
 
+    <footer class="site-footer">
+      <div class="footer-container">
+        <p>&copy; 2026 Kir. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("selectstart", (e) => e.preventDefault());
+      document.addEventListener("copy", (e) => e.preventDefault());
+      document.addEventListener("cut", (e) => e.preventDefault());
+      document.addEventListener("contextmenu", (e) => e.preventDefault());
+    </script>
     <script type="module" src="./js/main.js"></script>
   </body>
 </html>

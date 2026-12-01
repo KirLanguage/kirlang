@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Examples — KirLang</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <div class="top-bar">
+      <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false">
+        <span class="material-icons">menu</span>
+      </button>
+
+      <img src="../content/logo.png" alt="Kirlang logo" class="logo-img" draggable="false" />
+      <span class="logo-text">Kir</span>
+    </div>
+
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <aside class="side-drawer" id="sideDrawer" aria-hidden="true">
+      <div class="drawer-header">
+        <span class="logo-text drawer-logo">Kir</span>
+
+        <button type="button" class="close-btn" id="closeDrawerBtn" aria-label="Close menu">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+
+      <nav class="drawer-nav">
+        <a href="../" class="drawer-link">Home</a>
+        <a href="./examples" class="drawer-link">Examples</a>
+      </nav>
+    </aside>
+    
+    <section class="example">
+      <h2>Hello, World!</h2>
+      <p>Print your first message to the console.</p>
+
+      <pre><code>imp "kir/io/println"
+
+fun main() {
+    println("Hello, World!")
+    }</code></pre>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-container">
+        <p>&copy; 2026 Kir. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("selectstart", (e) => e.preventDefault());
+      document.addEventListener("copy", (e) => e.preventDefault());
+      document.addEventListener("cut", (e) => e.preventDefault());
+      document.addEventListener("contextmenu", (e) => e.preventDefault());
+    </script>
+    <script type="module" src="../js/main.js"></script>
+  </body>
+</html>
