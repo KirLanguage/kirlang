@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KirLang</title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="top-bar">
+      <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false">
+        <span class="material-icons">menu</span>
+      </button>
+
+      <img src="./content/logo.png" alt="Kirlang logo" class="logo-img" draggable="false" />
+      <span class="logo-text">Kir</span>
+    </div>
+
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <aside class="side-drawer" id="sideDrawer" aria-hidden="true">
+      <div class="drawer-header">
+        <button type="button" class="close-btn" id="closeDrawerBtn" aria-label="Close menu">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+
+      <nav class="drawer-nav">
+        <a href="./" class="drawer-link">Home</a>
+      </nav>
+    </aside>
+
+    <main class="center-hero">
+      <div class="hero-stack">
+        <h1 class="hero-brand-title">Kir Programming Language</h1>
+
+        <p class="hero-subtitle">
+          Kir — a statically typed, concise language with its own virtual machine, inspired by Kotlin in its simplicity and mechanics.
+        </p>
+
+        <div class="hero-subtitle2 markdown">
+          Kir has a virtual machine `kvm`, a compiler `kirc`, a bytecode inspector `kird`, each with its own functionality and mechanisms, as well as a standard library.
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
