@@ -22,6 +22,8 @@
 
     <aside class="side-drawer" id="sideDrawer" aria-hidden="true">
       <div class="drawer-header">
+        <span class="logo-text drawer-logo">Kir</span>
+
         <button type="button" class="close-btn" id="closeDrawerBtn" aria-label="Close menu">
           <span class="material-icons">close</span>
         </button>
@@ -43,8 +45,99 @@
         <div class="hero-subtitle2 markdown">
           Kir has a virtual machine `kvm`, a compiler `kirc`, a bytecode inspector `kird`, each with its own functionality and mechanisms, as well as a standard library.
         </div>
+
+        <div class="hero-subtitle3">
+          An independent language ecosystem, built from the ground up.
+        </div>
       </div>
     </main>
+
+    <section class="core-features" id="features">
+      <div class="features-container">
+        <div class="features-header">
+          <span class="features-label">LANGUAGE FEATURES</span>
+          <h2>Core Features</h2>
+          <p>
+            Kir provides a set of language features designed to make code
+            readable, structured, and easier to maintain.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <span class="material-icons feature-icon">rule</span>
+            <h3>Static Typing</h3>
+            <p>
+              Every value has a defined type. Kir checks type compatibility
+              during compilation and can infer variable types automatically.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="material-icons feature-icon">data_object</span>
+            <h3>Rich Type System</h3>
+            <p>
+              Work with integers, floating-point numbers, strings, booleans,
+              characters, arrays, nullable types, and user-defined types.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="material-icons feature-icon">widgets</span>
+            <h3>Classes & Enums</h3>
+            <p>
+              Organize code with classes, constructors, fields, and methods.
+              Enums support named constants, associated values, and methods.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="material-icons feature-icon">category</span>
+            <h3>Generics</h3>
+            <p>
+              Create reusable generic functions and classes that work with
+              different types while preserving compile-time type checking.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="material-icons feature-icon">account_tree</span>
+            <h3>Modules & Packages</h3>
+            <p>
+              Split projects into separate modules, import source or compiled
+              BKIR modules, and control declaration visibility with pub.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="material-icons feature-icon">link</span>
+            <h3>Foreign Function Interface</h3>
+            <p>
+              Connect Kir programs with external native libraries through
+              KFFI, including support for native function calls.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="material-icons feature-icon">alt_route</span>
+            <h3>Control Flow</h3>
+            <p>
+              Use conditions, loops, logical operators, and runtime type
+              checks to control how your programs execute.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="material-icons feature-icon">code</span>
+            <h3>Readable Syntax</h3>
+            <p>
+              Write functions, declare variables, and organize expressions
+              with a concise syntax and optional semicolons.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <script type="module" src="./js/main.js"></script>
   </body>
