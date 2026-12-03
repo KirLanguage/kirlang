@@ -5,9 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Examples — KirLang</title>
 
+    <link rel="icon" type="image/png" href="../content/logo.png" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons" />
     <link rel="stylesheet" href="../css/style.css" />
   </head>
+
   <body>
     <div class="top-bar">
       <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false">
@@ -34,17 +36,688 @@
         <a href="./examples" class="drawer-link">Examples</a>
       </nav>
     </aside>
-    
-    <section class="example">
-      <h2>Hello, World!</h2>
-      <p>Print your first message to the console.</p>
 
-      <pre><code>imp "kir/io/println"
+    <main>
+      <section class="example">
+        <h2>Examples</h2>
+        <p>
+          Explore Kir through practical examples, from basic syntax to
+          object-oriented programming and more advanced features.
+        </p>
+      </section>
+
+      <!-- BASICS -->
+
+      <section class="example">
+        <h2>Hello, World!</h2>
+        <p>Your first Kir program. Print a message to the console.</p>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>imp "kir/io/println"
 
 fun main() {
     println("Hello, World!")
-    }</code></pre>
-    </section>
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="example">
+        <h2>Variables and Constants</h2>
+        <p>
+          Declare mutable variables with <code>let</code> and immutable
+          variables with <code>const</code>. Kir also supports type inference.
+        </p>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>imp "kir/io/println"
+
+fun main() {
+    let name: string = "Kir"
+    let version = 1
+
+    const language = "Kir Programming Language"
+
+    let score = 100
+    score = 150
+
+    println(name)
+    println(version)
+    println(language)
+    println(score)
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="example">
+        <h2>Basic Data Types</h2>
+        <p>
+          Kir is statically typed and supports integers, floating-point
+          numbers, strings, characters and boolean values.
+        </p>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>imp "kir/io/println"
+
+fun main() {
+    let age: int = 16
+    let temperature: float = 21.5
+    let name: string = "Kir"
+    let active: bool = true
+    let letter: char = 'K'
+
+    let largeNumber = 1000l
+    let unsignedNumber = 255ub
+
+    println(age)
+    println(temperature)
+    println(name)
+    println(active)
+    println(letter)
+    println(largeNumber)
+    println(unsignedNumber)
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- CONTROL FLOW -->
+
+      <section class="example">
+        <h2>Conditions</h2>
+        <p>
+          Use <code>if</code>, <code>else if</code> and <code>else</code>
+          to control program execution.
+        </p>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>imp "kir/io/println"
+
+fun main() {
+    let score = 85
+
+    if score >= 90 {
+        println("Excellent!")
+    } else if score >= 70 {
+        println("Good!")
+    } else if score >= 50 {
+        println("Passed!")
+    } else {
+        println("Failed!")
+    }
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="example">
+        <h2>Loops</h2>
+        <p>
+          Repeat instructions using <code>while</code> and
+          <code>for</code> loops.
+        </p>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>imp "kir/io/println"
+
+fun main() {
+    println("While loop:")
+
+    let i = 0
+
+    while i < 5 {
+        println(i)
+        i += 1
+    }
+
+    println("For loop:")
+
+    for number in 1..5 {
+        println(number)
+    }
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- FUNCTIONS -->
+
+      <section class="example">
+        <h2>Functions</h2>
+        <p>
+          Create reusable functions with typed parameters and return values.
+        </p>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>imp "kir/io/println"
+
+fun add(a: int, b: int): int {
+    return a + b
+}
+
+fun multiply(a: int, b: int): int {
+    return a * b
+}
+
+fun main() {
+    let sum = add(10, 20)
+    let product = multiply(5, 4)
+
+    println(sum)
+    println(product)
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="example">
+        <h2>Arrays</h2>
+        <p>
+          Store multiple values of the same type and access them using indexes.
+        </p>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>imp "kir/io/println"
+
+fun main() {
+    let numbers: int[] = [10, 20, 30, 40, 50]
+
+    numbers[0] = 100
+
+    println("Array length:")
+    println(numbers.length)
+
+    println("Array elements:")
+
+    for i in 0..numbers.length - 1 {
+        println(numbers[i])
+    }
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- OBJECT ORIENTED PROGRAMMING -->
+
+      <section class="example">
+        <h2>Classes and Objects</h2>
+        <p>
+          Create objects with constructors, fields and methods.
+        </p>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>imp "kir/io/println"
+
+pub class Player {
+    pub let name: string
+    pub let health: int
+
+    pub Player(name: string, health: int) {
+        this.name = name
+        this.health = health
+    }
+
+    pub fun takeDamage(amount: int) {
+        this.health = this.health - amount
+    }
+
+    pub fun getHealth(): int {
+        return this.health
+    }
+}
+
+fun main() {
+    let player: Player = new Player("Alex", 100)
+
+    println(player.name)
+    println(player.getHealth())
+
+    player.takeDamage(25)
+
+    println(player.getHealth())
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="example">
+        <h2>Inheritance</h2>
+        <p>
+          Extend an existing class and reuse its accessible methods.
+        </p>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>imp "kir/io/println"
+
+pub class Animal {
+    pub Animal() {}
+
+    pub fun speak() {
+        println("Animal sound")
+    }
+}
+
+pub class Dog: Animal {
+    pub Dog() {}
+
+    pub fun bark() {
+        println("Woof!")
+    }
+}
+
+fun main() {
+    let dog: Dog = new Dog()
+
+    dog.speak()
+    dog.bark()
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="example">
+        <h2>Enums</h2>
+        <p>
+          Define a type containing a fixed set of named values.
+        </p>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>imp "kir/io/println"
+
+enum Direction {
+    North,
+    South,
+    East,
+    West
+}
+
+fun main() {
+    let direction = Direction.North
+
+    if direction == Direction.North {
+        println("Moving north")
+    } else {
+        println("Moving in another direction")
+    }
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="example">
+        <h2>Generic Classes</h2>
+        <p>
+          Use generic type parameters to create reusable classes.
+        </p>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>imp "kir/io/println"
+
+pub class Box&lt;T&gt; {
+    pub let value: T
+
+    pub Box(value: T) {
+        this.value = value
+    }
+
+    pub fun getValue(): T {
+        return this.value
+    }
+}
+
+fun main() {
+    let numberBox: Box&lt;int&gt; = new Box&lt;int&gt;(42)
+    let textBox: Box&lt;string&gt; = new Box&lt;string&gt;("Hello")
+
+    println(numberBox.getValue())
+    println(textBox.getValue())
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- STANDARD LIBRARY -->
+
+      <section class="example">
+        <h2>Random Number Generator</h2>
+        <p>
+          Generate a random integer using the Kir standard library.
+        </p>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>imp "kir/io/println"
+imp "kir/util/random"
+
+fun main() {
+    let rand = randomInt(1, 100)
+
+    println("Random number:")
+    println(rand)
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="example">
+        <h2>String Interpolation</h2>
+        <p>
+          Insert variables and expressions directly into strings using
+          <code>%{}</code>.
+        </p>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>imp "kir/io/println"
+
+fun main() {
+    let language = "Kir"
+    let version = 1
+    let year = 2026
+
+    let message = "Welcome to %{language}!"
+    let versionInfo = "Version: %{version}"
+    let releaseYear = "Year: %{year}"
+
+    println(message)
+    println(versionInfo)
+    println(releaseYear)
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- PRACTICAL PROGRAMS -->
+
+      <section class="example">
+        <h2>Simple Calculator</h2>
+        <p>
+          A command-line calculator that accepts two numbers and an operator.
+          It also checks for division by zero.
+        </p>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>imp "kir/os/input"
+imp "kir/io/println"
+imp "kir/lang/types"
+
+fun main() {
+    let first = parseInt(input("Enter the first number: "))
+    let operator = input("Enter an operator: ")
+    let second = parseInt(input("Enter the second number: "))
+
+    if operator == "+" {
+        println(first + second)
+    } else if operator == "-" {
+        println(first - second)
+    } else if operator == "*" {
+        println(first * second)
+    } else if operator == "/" {
+        if second == 0 {
+            println("Error: division by zero")
+        } else {
+            println(first / second)
+        }
+    } else {
+        println("Unknown operator")
+    }
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="example">
+        <h2>FizzBuzz</h2>
+        <p>
+          A classic programming exercise using loops, conditions and
+          the modulo operator.
+        </p>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>imp "kir/io/println"
+
+fun main() {
+    for i in 1..100 {
+        if i % 15 == 0 {
+            println("FizzBuzz")
+        } else if i % 3 == 0 {
+            println("Fizz")
+        } else if i % 5 == 0 {
+            println("Buzz")
+        } else {
+            println(i)
+        }
+    }
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="example">
+        <h2>Fibonacci Sequence</h2>
+        <p>
+          Calculate and print the first 15 numbers of the Fibonacci sequence.
+        </p>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>imp "kir/io/println"
+
+fun main() {
+    let a = 0
+    let b = 1
+
+    let i = 0
+
+    while i < 15 {
+        println(a)
+
+        let next = a + b
+        a = b
+        b = next
+
+        i += 1
+    }
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- LANGUAGE COMPARISONS -->
+
+      <section class="example">
+        <h2>Kir vs Other Languages</h2>
+        <p>
+          The same basic programming idea can look different depending on
+          the language. Here are short examples using familiar languages.
+        </p>
+      </section>
+
+      <section class="example">
+        <h2>Kir vs Python</h2>
+        <p>Printing Hello, World!</p>
+
+        <h3>Kir</h3>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>imp "kir/io/println"
+
+fun main() {
+    println("Hello, World!")
+}</code></pre>
+        </div>
+
+        <h3>Python</h3>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>print("Hello, World!")</code></pre>
+        </div>
+      </section>
+
+      <section class="example">
+        <h2>Kir vs Java</h2>
+        <p>Declaring a function that adds two integers.</p>
+
+        <h3>Kir</h3>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>fun add(a: int, b: int): int {
+    return a + b
+}</code></pre>
+        </div>
+
+        <h3>Java</h3>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>public static int add(int a, int b) {
+    return a + b;
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="example">
+        <h2>Kir vs C++</h2>
+        <p>Creating a variable and printing its value.</p>
+
+        <h3>Kir</h3>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>imp "kir/io/println"
+
+fun main() {
+    let number: int = 42
+    println(number)
+}</code></pre>
+        </div>
+
+        <h3>C++</h3>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>#include &lt;iostream&gt;
+
+int main() {
+    int number = 42;
+    std::cout &lt;&lt; number &lt;&lt; std::endl;
+
+    return 0;
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="example">
+        <h2>Kir vs Kotlin</h2>
+        <p>Declaring a variable and checking a condition.</p>
+
+        <h3>Kir</h3>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>imp "kir/io/println"
+
+fun main() {
+    let age = 18
+
+    if age >= 18 {
+        println("Adult")
+    } else {
+        println("Underage")
+    }
+}</code></pre>
+        </div>
+
+        <h3>Kotlin</h3>
+
+        <div class="code-block">
+          <button type="button" class="copy-btn" aria-label="Copy code" title="Copy code">
+            <span class="material-icons">content_copy</span>
+          </button>
+
+          <pre><code>fun main() {
+    val age = 18
+
+    if (age >= 18) {
+        println("Adult")
+    } else {
+        println("Underage")
+    }
+}</code></pre>
+        </div>
+      </section>
+
+    </main>
 
     <footer class="site-footer">
       <div class="footer-container">
@@ -58,6 +731,7 @@ fun main() {
       document.addEventListener("cut", (e) => e.preventDefault());
       document.addEventListener("contextmenu", (e) => e.preventDefault());
     </script>
+
     <script type="module" src="../js/main.js"></script>
   </body>
 </html>

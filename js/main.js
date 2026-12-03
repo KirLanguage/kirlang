@@ -34,3 +34,33 @@ document.addEventListener('keydown', (event) => {
     setDrawerState(false);
   }
 });
+
+document.querySelectorAll(".copy-btn").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const codeBlock = button.closest(".code-block");
+    const code = codeBlock?.querySelector("code");
+    const icon = button.querySelector(".material-icons");
+
+    if (!code || !icon) return;
+
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+
+      icon.textContent = "check";
+      button.title = "Copied!";
+      button.setAttribute("aria-label", "Copied!");
+
+      button.classList.add("is-copied");
+
+      setTimeout(() => {
+        icon.textContent = "content_copy";
+        button.title = "Copy code";
+        button.setAttribute("aria-label", "Copy code");
+        button.classList.remove("is-copied");
+      }, 1800);
+    } catch (error) {
+      button.title = "Copy failed";
+      button.setAttribute("aria-label", "Copy failed");
+    }
+  });
+});
